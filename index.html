@@ -9,21 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07080f;
-      --panel: #11131e;
-      --panel-2: #181b29;
-      --ink: #f5f7ff;
-      --muted: #9ba3bf;
-      --cyan: #38f7ff;
-      --pink: #ff3df2;
-      --yellow: #ffe45c;
-      --green: #5cff8d;
-      --red: #ff4f5e;
-      --blue: #569bff;
-      --grey: #b7bdc9;
-      --shadow: rgba(56, 247, 255, 0.22);
-      --pixel: 4px;
-      --radius: 0px;
+      --bg: #f7f3ee;
+      --panel: #ffffff;
+      --panel-2: #f1ece6;
+      --ink: #1c1c1c;
+      --muted: #7b7b83;
+      --cyan: #00a2d1;
+      --pink: #e8416e;
+      --yellow: #ffd34d;
+      --green: #2d9a4b;
+      --red: #de1b2b;
+      --blue: #034d8c;
+      --grey: #b0acb1;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --pixel: 3px;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -34,43 +34,14 @@
       min-height: 100vh;
       margin: 0;
       color: var(--ink);
-      font-family: "Press Start 2P", system-ui, monospace;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 61, 242, 0.15), transparent 25%),
-        radial-gradient(circle at 85% 10%, rgba(56, 247, 255, 0.18), transparent 28%),
-        radial-gradient(circle at 55% 80%, rgba(92, 255, 141, 0.10), transparent 25%),
-        linear-gradient(180deg, #05060b 0%, var(--bg) 50%, #090a13 100%);
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      background: linear-gradient(180deg, #faf6f1 0%, #f3ede7 40%, #ebe5de 100%);
       overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 18px 18px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 90%);
-      z-index: 0;
-    }
-
+    body::before,
     body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255,255,255,.035) 0px,
-        rgba(255,255,255,.035) 1px,
-        transparent 3px,
-        transparent 6px
-      );
-      mix-blend-mode: overlay;
-      opacity: .35;
-      z-index: 1;
+      content: none;
     }
 
     .app-shell {
@@ -85,15 +56,11 @@
 
     .top-bar,
     .preview-panel,
-    .game-card,
-    .feature-dock,
-    .feature-popover {
-      border: var(--pixel) solid #2c3046;
-      box-shadow:
-        0 0 0 var(--pixel) #05060b,
-        0 0 24px rgba(56, 247, 255, .12),
-        inset 0 0 0 2px rgba(255,255,255,.035);
-      background: linear-gradient(135deg, rgba(24,27,41,.96), rgba(13,15,24,.96));
+    .game-card {
+      border: 1px solid rgba(28, 28, 28, 0.08);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+      background: #ffffff;
+      border-radius: var(--radius);
     }
 
     .top-bar {
@@ -102,10 +69,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      padding: 14px 18px;
+      padding: 18px 24px;
       position: sticky;
       top: 12px;
       z-index: 10;
+      background: rgba(247, 242, 237, 0.96);
+      backdrop-filter: blur(8px);
     }
 
     .profile { display: flex; align-items: center; gap: 14px; min-width: 0; }
@@ -118,7 +87,7 @@
       background:
         linear-gradient(90deg, transparent 0 25%, #ffd7a8 25% 75%, transparent 75%),
         linear-gradient(#20243a 0 18%, #ffd7a8 18% 55%, #2b334d 55% 100%);
-      box-shadow: 0 0 14px rgba(56,247,255,.45);
+      box-shadow: none;
       position: relative;
       flex: 0 0 auto;
     }
@@ -138,18 +107,19 @@
     .class-title {
       font-size: clamp(11px, 1.6vw, 18px);
       line-height: 1.7;
-      color: var(--cyan);
-      text-shadow: 0 0 12px rgba(56,247,255,.7);
+      color: var(--blue);
+      text-shadow: none;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .system-name { font-size: 11px; color: var(--muted); font-weight:700; letter-spacing:0.06em; }
 
     .system-stats {
       display: flex;
       align-items: center;
       gap: 18px;
-      color: var(--yellow);
+      color: var(--muted);
       font-size: clamp(10px, 1.2vw, 13px);
       white-space: nowrap;
     }
@@ -162,7 +132,7 @@
       height: 22px;
       width: 28px;
     }
-    .wifi span { display: block; width: 7px; background: var(--green); box-shadow: 0 0 10px rgba(92,255,141,.7); }
+    .wifi span { display: block; width: 7px; background: var(--blue); }
     .wifi span:nth-child(1) { height: 7px; }
     .wifi span:nth-child(2) { height: 14px; }
     .wifi span:nth-child(3) { height: 21px; }
@@ -200,31 +170,31 @@
       display: grid;
       grid-template-columns: minmax(280px, 450px) 1fr;
       gap: clamp(18px, 3vw, 36px);
-      align-items: center;
+      align-items: start;
     }
 
     .preview-panel {
       min-height: 470px;
-      padding: 16px;
+      padding: 18px;
       display: grid;
       gap: 14px;
       align-content: start;
-      border-color: var(--cyan);
-      box-shadow:
-        0 0 0 var(--pixel) #05060b,
-        0 0 28px rgba(56,247,255,.22),
-        inset 0 0 0 2px rgba(255,255,255,.04);
+      border-color: rgba(28, 28, 28, 0.08);
+      background: #fbf6f0;
+      position: sticky;
+      top: 24px;
     }
 
     .preview-screen {
       aspect-ratio: 16 / 9;
       width: 100%;
-      background: #05060b;
-      border: 4px solid #31364f;
+      background: #f7f3ee;
+      border: 1px solid rgba(28, 28, 28, 0.08);
       display: grid;
       place-items: center;
       overflow: hidden;
       position: relative;
+      border-radius: 14px;
     }
 
     .preview-screen iframe,
@@ -239,20 +209,86 @@
     .preview-screen::after {
       content: "PREVIEW";
       position: absolute;
-      left: 10px;
-      top: 10px;
-      padding: 7px 8px;
+      left: 12px;
+      top: 12px;
+      padding: 6px 8px;
       font-size: 9px;
-      color: #05060b;
-      background: var(--yellow);
-      box-shadow: 4px 4px 0 #000;
+      color: var(--ink);
+      background: rgba(255, 211, 77, 0.16);
+      border-radius: 10px;
+      box-shadow: none;
     }
 
     .preview-meta { display: grid; gap: 12px; }
+    .preview-description {
+      margin: 0;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.75;
+      max-width: 100%;
+    }
+    .preview-details {
+      display: grid;
+      gap: 10px;
+    }
+    .preview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preview-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(3, 77, 140, 0.08);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .preview-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .launch-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: max-content;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .launch-button.is-disabled {
+      background: rgba(28, 28, 28, 0.08);
+      color: rgba(28, 28, 28, 0.6);
+      pointer-events: none;
+    }
+    .preview-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
     .eyebrow { color: var(--pink); font-size: 10px; line-height: 1.5; }
     .preview-title { margin: 0; font-size: clamp(16px, 2vw, 24px); line-height: 1.55; color: var(--ink); }
     .preview-studio { margin: 0; font-size: 10px; line-height: 1.7; color: var(--muted); }
     .preview-help { margin-top: 8px; color: var(--green); font-size: 9px; line-height: 1.8; }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 22px;
+      padding: 24px 10px 16px;
+      min-height: 420px;
+      align-items: start;
+    }
 
     .stage {
       min-width: 0;
@@ -268,71 +304,72 @@
       padding-inline: 4px;
     }
 
-    .stage-title { font-size: clamp(13px, 2vw, 20px); color: var(--yellow); line-height: 1.5; }
+    .stage-title { font-size: clamp(14px, 2.2vw, 22px); color: var(--blue); line-height: 1.5; letter-spacing: 0.06em; }
+    .stage-subtitle { font-size: 11px; color: var(--muted); }
     .stage-hint { font-size: 9px; color: var(--muted); line-height: 1.7; text-align: right; }
 
-    .game-rail {
-      display: flex;
-      gap: 22px;
-      overflow-x: auto;
-      overflow-y: visible;
-      scroll-snap-type: x proximity;
-      padding: 24px 10px 36px;
-      min-height: 350px;
-      scrollbar-color: var(--cyan) rgba(255,255,255,.08);
+    /* Featured section */
+    .featured-section { display: grid; gap: 10px; margin-bottom: 8px; }
+    .featured-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .featured-tabs { display:flex; gap:8px; }
+    .featured-tab { padding:6px 10px; border-radius:8px; background:transparent; border:1px solid rgba(28,28,28,0.06); cursor:pointer; font-weight:700; }
+    .featured-tab.active { background: var(--blue); color:#fff; border-color:transparent; }
+    .featured-rail { display:flex; gap:12px; overflow:auto; padding:8px 4px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .featured-card { min-width:160px; width:160px; border-radius:10px; background:#fff; border:1px solid rgba(28,28,28,0.06); padding:8px; display:grid; gap:8px; scroll-snap-align: center; }
+    .featured-controls { display:flex; gap:8px; align-items:center; }
+    .featured-controls button { appearance:none; border:1px solid rgba(28,28,28,0.06); background:#fff; padding:8px 10px; border-radius:8px; cursor:pointer; }
+    .featured-controls button:focus { outline:2px solid rgba(3,77,140,0.14); }
+    .featured-card img { width:100%; height:88px; object-fit:cover; border-radius:6px; }
+    .featured-card .f-title { font-size:12px; font-weight:700; color:var(--ink); }
+    .featured-card .f-studio { font-size:11px; color:var(--muted); }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding: 36px 16px 24px;
+      min-height: 520px;
+      align-items: start;
     }
 
     .game-card {
-      width: clamp(190px, 22vw, 260px);
-      min-width: clamp(190px, 22vw, 260px);
-      aspect-ratio: 1 / 1.17;
-      border-color: #363a55;
+      min-height: 260px;
+      aspect-ratio: 1 / 1;
+      border-color: rgba(28, 28, 28, 0.08);
       color: var(--ink);
       cursor: pointer;
       display: grid;
       grid-template-rows: 1fr auto;
+      gap: 10px;
       padding: 12px;
       position: relative;
       text-align: left;
       font: inherit;
-      scroll-snap-align: center;
-      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, filter .18s ease;
-    }
-
-    .game-card::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      width: 45%;
-      height: 16px;
-      transform: translateX(-50%);
-      background: #05060b;
-      border: 3px solid #2b3048;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #ffffff;
     }
 
     .game-card:hover,
     .game-card:focus-visible,
     .game-card.is-selected {
-      transform: translateY(-10px) scale(1.055);
-      border-color: var(--cyan);
-      box-shadow:
-        0 0 0 var(--pixel) #05060b,
-        0 0 26px rgba(56,247,255,.45),
-        0 0 48px rgba(255,61,242,.18),
-        inset 0 0 0 2px rgba(255,255,255,.05);
+      transform: translateY(-2px);
+      border-color: rgba(28, 28, 28, 0.16);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.08);
       outline: none;
-      z-index: 3;
+      z-index: 2;
     }
 
     .game-card.is-disabled { opacity: .58; cursor: not-allowed; }
 
     .thumb-wrap {
-      border: 4px solid #05060b;
-      background: #101421;
+      border: 1px solid rgba(28, 28, 28, 0.08);
+      background: #f7f3ee;
       overflow: hidden;
-      margin-top: 16px;
       min-height: 0;
+      border-radius: 10px;
+      display: grid;
     }
 
     .thumb-wrap img {
@@ -346,106 +383,35 @@
 
     .cartridge-label {
       margin-top: 10px;
-      border: 3px solid #262b41;
-      background: rgba(5,6,11,.8);
-      padding: 10px;
+      border: 1px solid rgba(28, 28, 28, 0.08);
+      background: #faf6f0;
+      padding: 12px;
       min-height: 84px;
       display: grid;
-      gap: 9px;
+      gap: 8px;
       align-content: center;
     }
 
-    .game-name { font-size: 10px; line-height: 1.55; color: var(--ink); }
-    .studio-name { font-size: 8px; line-height: 1.55; color: var(--muted); opacity: 0; max-height: 0; overflow: hidden; transition: opacity .18s ease, max-height .18s ease; }
+    .game-name { font-size: 11px; line-height: 1.4; color: var(--ink); font-weight: 700; }
+    .studio-name { font-size: 9px; line-height: 1.5; color: var(--muted); opacity: 0; max-height: 0; overflow: hidden; transition: opacity .18s ease, max-height .18s ease; }
     .game-card:hover .studio-name,
     .game-card:focus-visible .studio-name,
-    .game-card.is-selected .studio-name { opacity: 1; max-height: 60px; color: var(--green); }
+    .game-card.is-selected .studio-name { opacity: 1; max-height: 60px; color: var(--blue); }
 
     .status-chip {
       position: absolute;
       right: 10px;
       top: 10px;
-      font-size: 8px;
-      color: #05060b;
-      background: var(--green);
-      padding: 7px 8px;
-      box-shadow: 4px 4px 0 #000;
+      font-size: 9px;
+      color: var(--ink);
+      background: rgba(255, 211, 77, 0.18);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: none;
+      border: 1px solid rgba(28, 28, 28, 0.08);
     }
     .game-card.is-disabled .status-chip { background: var(--grey); }
 
-    .feature-dock {
-      display: flex;
-      justify-content: center;
-      align-items: start;
-      gap: clamp(12px, 2.2vw, 28px);
-      padding: 14px;
-      overflow-x: auto;
-    }
-
-    .dock-button {
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      min-width: 100px;
-      display: grid;
-      justify-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .dock-icon {
-      width: 58px;
-      height: 58px;
-      border: 4px solid #05060b;
-      box-shadow: 0 0 0 4px #30354e, 0 0 16px rgba(255,255,255,.12);
-      display: grid;
-      place-items: center;
-      font-family: system-ui, sans-serif;
-      font-size: 27px;
-      image-rendering: pixelated;
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-
-    .dock-button:hover .dock-icon,
-    .dock-button:focus-visible .dock-icon {
-      transform: translateY(-7px) scale(1.08);
-      box-shadow: 0 0 0 4px #05060b, 0 0 22px currentColor;
-    }
-
-    .dock-button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 8px; }
-    .dock-label { font-size: 8px; line-height: 1.6; color: var(--muted); }
-    .dock-button:hover .dock-label, .dock-button:focus-visible .dock-label { color: var(--ink); }
-
-    .red { color: var(--red); } .red .dock-icon { background: var(--red); }
-    .yellow { color: var(--yellow); } .yellow .dock-icon { background: var(--yellow); }
-    .blue { color: var(--blue); } .blue .dock-icon { background: var(--blue); }
-    .green { color: var(--green); } .green .dock-icon { background: var(--green); }
-    .grey { color: var(--grey); } .grey .dock-icon { background: var(--grey); }
-
-    .feature-popover {
-      position: fixed;
-      right: 24px;
-      bottom: 116px;
-      width: min(420px, calc(100vw - 32px));
-      padding: 18px;
-      border-color: var(--pink);
-      display: none;
-      z-index: 20;
-    }
-    .feature-popover.is-open { display: grid; gap: 12px; }
-    .feature-popover h2 { margin: 0; font-size: 14px; line-height: 1.6; color: var(--yellow); }
-    .feature-popover p { margin: 0; font-size: 10px; line-height: 1.8; color: var(--muted); }
-    .feature-popover button {
-      justify-self: end;
-      border: 3px solid var(--cyan);
-      background: #05060b;
-      color: var(--cyan);
-      font: inherit;
-      font-size: 9px;
-      padding: 9px 12px;
-      cursor: pointer;
-    }
 
     .sr-only {
       position: absolute;
@@ -463,7 +429,7 @@
       .hero-layout { grid-template-columns: 1fr; }
       .preview-panel { min-height: auto; order: 2; }
       .stage { order: 1; }
-      .game-rail { min-height: 320px; }
+      .game-grid { min-height: 320px; }
       .stage-header { align-items: start; flex-direction: column; }
       .stage-hint { text-align: left; }
     }
@@ -473,14 +439,78 @@
       .top-bar { align-items: start; flex-direction: column; position: static; }
       .system-stats { width: 100%; justify-content: space-between; }
       .class-title { white-space: normal; }
-      .feature-dock { justify-content: start; }
-      .game-card { width: 178px; min-width: 178px; }
-      .feature-popover { right: 12px; bottom: 92px; }
+      .game-card { min-width: auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
     }
+    /* Search panel (bottom-left) */
+    .search-panel {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      width: 320px;
+      max-width: calc(100% - 36px);
+      background: var(--panel);
+      border: 1px solid rgba(28,28,28,0.06);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 12px 24px var(--shadow);
+      z-index: 60;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(28,28,28,0.06);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--panel-2);
+    }
+    .search-input-row { display:flex; gap:8px; align-items:center; }
+    .search-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(28,28,28,0.06);
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .search-btn:active { transform: translateY(1px); }
+    .search-results {
+      margin-top: 8px;
+      max-height: 260px;
+      overflow: auto;
+      display: grid;
+      gap: 6px;
+      padding-right: 6px;
+    }
+    .search-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+    .search-item:hover, .search-item.active {
+      background: #ffffff;
+      border-color: rgba(3,77,140,0.06);
+    }
+    .search-thumb { width: 64px; height: 40px; display:block; border-radius:6px; overflow:hidden; flex:0 0 64px; }
+    .search-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .search-meta { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .search-title { font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .search-studio { font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .search-help { font-size:12px; color:var(--muted); padding:8px; }
   </style>
 </head>
 <body>
@@ -489,7 +519,10 @@
       <div class="profile">
         <div class="avatar" aria-hidden="true"></div>
         <div>
-          <div class="class-title" id="classTitle">CLASS OF 2026 // GAME SHOWCASE</div>
+          <div class="class-title">
+            <div class="system-name">HOME • PLAYER 1</div>
+            <div id="classTitle">CLASS OF 2026 // GAME SHOWCASE</div>
+          </div>
           <div class="sr-only">Student game showcase portal</div>
         </div>
       </div>
@@ -508,46 +541,57 @@
             <div class="eyebrow">NOW SELECTING</div>
             <h1 class="preview-title" id="previewTitle">Loading game...</h1>
             <p class="preview-studio" id="previewStudio">Creator</p>
-            <p class="preview-help" id="previewHelp">← → Select cartridge • ENTER Launch game • TAB Visit features</p>
+            <div class="preview-details">
+              <p class="preview-description" id="previewDescription">Select a game to see its preview here and launch it from the button below.</p>
+              <div class="preview-chips" id="previewChips">
+                <span class="preview-chip" id="previewStatus">Status</span>
+                <span class="preview-chip" id="previewType">Preview</span>
+                <span class="preview-chip" id="previewPlatform">Platform</span>
+              </div>
+            </div>
+            <div class="preview-actions">
+              <a id="launchButton" class="launch-button is-disabled" href="#" target="_blank" rel="noopener noreferrer">Launch Game</a>
+              <p class="preview-note" id="previewNote">Use the preview to see the selected game. Press ENTER or click Launch Game to play.</p>
+            </div>
           </div>
         </aside>
 
         <section class="stage" aria-label="Game cartridges">
           <div class="stage-header">
             <div class="stage-title">GAME CARTRIDGES</div>
-            <div class="stage-hint">Click/tap, hover, or use keyboard</div>
+            <div>
+              <div class="stage-subtitle">Select a cartridge to launch</div>
+              <div class="stage-hint">Click/tap, hover, or use keyboard</div>
+            </div>
           </div>
-          <div class="game-rail" id="gameRail" role="list" aria-label="Horizontally scrolling list of games"></div>
+          <div class="featured-section" aria-label="Featured games">
+            <div class="featured-header">
+              <div class="featured-tabs" role="tablist">
+                <button class="featured-tab active" data-cat="featured" role="tab">Featured</button>
+                <button class="featured-tab" data-cat="recent" role="tab">Recently Played</button>
+                <button class="featured-tab" data-cat="staff" role="tab">Staff Picks</button>
+              </div>
+              <div class="featured-controls">
+                <div class="featured-label">Spotlight</div>
+                <button class="featured-prev" aria-label="Previous featured">◀</button>
+                <button class="featured-next" aria-label="Next featured">▶</button>
+              </div>
+            </div>
+            <div class="featured-rail" id="featuredRail" role="list"></div>
+          </div>
+          <div class="game-grid" id="gameRail" role="list" aria-label="Grid of game tiles"></div>
         </section>
       </section>
     </main>
-
-    <nav class="feature-dock" aria-label="Class showcase feature navigation">
-      <button class="dock-button red" data-feature="Dev Logs" data-description="Student post-mortems, development stories, bugs, lessons learned, and behind-the-scenes notes." aria-label="Open Dev Logs">
-        <span class="dock-icon" aria-hidden="true">💬</span><span class="dock-label">Dev Logs</span>
-      </button>
-      <button class="dock-button yellow" data-feature="Class Awards" data-description="Winning games, special awards, honorable mentions, and teacher-selected highlights." aria-label="Open Class Awards">
-        <span class="dock-icon" aria-hidden="true">🏆</span><span class="dock-label">Class Awards</span>
-      </button>
-      <button class="dock-button blue" data-feature="Meet the Class" data-description="Student credits, creator bios, team members, and class gallery information." aria-label="Open Meet the Class">
-        <span class="dock-icon" aria-hidden="true">🖼️</span><span class="dock-label">Meet Class</span>
-      </button>
-      <button class="dock-button green" data-feature="Peer Feedback" data-description="A simple rating and review area for classmates to leave comments after playing each game." aria-label="Open Peer Feedback">
-        <span class="dock-icon" aria-hidden="true">☺</span><span class="dock-label">Feedback</span>
-      </button>
-      <button class="dock-button red" data-feature="Controls Guide" data-description="Global keyboard/gamepad instructions: arrow keys select, Enter launches, Tab moves through controls." aria-label="Open Controls Guide">
-        <span class="dock-icon" aria-hidden="true">🎮</span><span class="dock-label">Controls</span>
-      </button>
-      <button class="dock-button grey" data-feature="Professor Mode" data-description="Admin/settings panel placeholder for future CSV refresh, spotlight picks, or classroom display mode." aria-label="Open Professor Mode">
-        <span class="dock-icon" aria-hidden="true">⚙</span><span class="dock-label">Professor</span>
-      </button>
-    </nav>
   </div>
 
-  <div class="feature-popover" id="featurePopover" role="dialog" aria-modal="false" aria-labelledby="featureTitle">
-    <h2 id="featureTitle">Feature</h2>
-    <p id="featureDescription">Description</p>
-    <button id="closeFeature" type="button">CLOSE</button>
+  <!-- Search panel (bottom-left) -->
+  <div class="search-panel" role="search" aria-label="Search games">
+    <div class="search-input-row">
+      <input id="globalSearchInput" class="search-input" type="search" placeholder="Search games or studios..." aria-label="Search games">
+      <button id="globalSearchBtn" class="search-btn" aria-label="Search">SEARCH</button>
+    </div>
+    <div id="globalSearchResults" class="search-results" aria-live="polite"></div>
   </div>
 
   <script>
@@ -830,12 +874,13 @@
     const previewScreen = document.getElementById('previewScreen');
     const previewTitle = document.getElementById('previewTitle');
     const previewStudio = document.getElementById('previewStudio');
+    const previewDescription = document.getElementById('previewDescription');
+    const previewStatus = document.getElementById('previewStatus');
+    const previewType = document.getElementById('previewType');
+    const previewPlatform = document.getElementById('previewPlatform');
+    const previewNote = document.getElementById('previewNote');
+    const launchButton = document.getElementById('launchButton');
     const clock = document.getElementById('clock');
-    const popover = document.getElementById('featurePopover');
-    const featureTitle = document.getElementById('featureTitle');
-    const featureDescription = document.getElementById('featureDescription');
-    const closeFeature = document.getElementById('closeFeature');
-
     let selectedIndex = 0;
     const cards = [];
 
@@ -862,6 +907,28 @@
 
         if (!videoId) return null;
         return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function getYouTubeThumbnailUrl(rawUrl) {
+      if (!rawUrl) return null;
+      try {
+        const url = new URL(rawUrl.trim());
+        const host = url.hostname.replace('www.', '').replace('m.', '');
+        let videoId = null;
+
+        if (host === 'youtu.be') {
+          videoId = url.pathname.split('/').filter(Boolean)[0];
+        } else if (host.includes('youtube.com')) {
+          if (url.pathname.startsWith('/watch')) videoId = url.searchParams.get('v');
+          if (url.pathname.startsWith('/shorts/')) videoId = url.pathname.split('/')[2];
+          if (url.pathname.startsWith('/embed/')) videoId = url.pathname.split('/')[2];
+        }
+
+        if (!videoId) return null;
+        return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
       } catch (error) {
         return null;
       }
@@ -908,7 +975,7 @@
 
         if (!game.gameLink) card.classList.add('is-disabled');
 
-        const thumbnail = game.thumbnailImage || makePlaceholder(game, index);
+        const thumbnail = game.thumbnailImage || getYouTubeThumbnailUrl(game.youtubePreviewLink) || makePlaceholder(game, index);
         card.innerHTML = `
           <span class="status-chip">${game.gameLink ? 'PLAY' : 'NO LINK'}</span>
           <div class="thumb-wrap"><img src="${thumbnail}" alt="${escapeHtml(game.gameTitle)} thumbnail"></div>
@@ -942,16 +1009,32 @@
       const card = cards[selectedIndex];
       const game = games[selectedIndex];
       if (shouldFocus) card.focus({ preventScroll: true });
-      card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      if (window.innerWidth < 920) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
       updatePreview(game, selectedIndex);
     }
 
     function updatePreview(game, index) {
       const embedUrl = getYouTubeEmbedUrl(game.youtubePreviewLink);
-      const thumbnail = game.thumbnailImage || makePlaceholder(game, index);
+      const thumbnail = game.thumbnailImage || getYouTubeThumbnailUrl(game.youtubePreviewLink) || makePlaceholder(game, index);
 
       previewTitle.textContent = game.gameTitle || 'Untitled Game';
       previewStudio.textContent = game.studio || 'Unknown creator';
+      previewDescription.textContent = game.gameLink
+        ? 'Enjoy this browser game built by a CLASS OF 2026 student. Launch it in a new tab to play.'
+        : 'This project does not currently have a playable link. Check back once the game is added to the showcase.';
+      previewStatus.textContent = game.gameLink ? 'Playable' : 'Link coming soon';
+      previewType.textContent = embedUrl ? 'Video preview' : 'Cover image';
+      previewPlatform.textContent = 'Web browser';
+      previewNote.textContent = game.youtubePreviewLink
+        ? 'Preview sourced from YouTube.'
+        : 'Showing the cover art in place of a YouTube preview.';
+      launchButton.href = game.gameLink ? game.gameLink.trim() : '#';
+      launchButton.classList.toggle('is-disabled', !game.gameLink);
+      launchButton.textContent = game.gameLink ? 'Launch Game' : 'No link available';
 
       if (embedUrl) {
         previewScreen.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(game.gameTitle)} YouTube preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
@@ -963,7 +1046,7 @@
     function openGame(index) {
       const game = games[index];
       if (!game || !game.gameLink) {
-        showFeature('No Game Link Yet', 'This cartridge does not have a game URL in the data source yet. Add a Game Link in the spreadsheet/CSV to enable launching.');
+        alert('This cartridge does not have a game URL yet. Add a Game Link in the data source to enable launching.');
         return;
       }
       window.open(game.gameLink.trim(), '_blank', 'noopener,noreferrer');
@@ -988,28 +1071,201 @@
       }
     }
 
-    function showFeature(title, description) {
-      featureTitle.textContent = title;
-      featureDescription.textContent = description;
-      popover.classList.add('is-open');
-      closeFeature.focus();
-    }
-
-    document.querySelectorAll('.dock-button').forEach(button => {
-      button.addEventListener('click', () => {
-        showFeature(button.dataset.feature, button.dataset.description);
-      });
-    });
-
-    closeFeature.addEventListener('click', () => popover.classList.remove('is-open'));
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') popover.classList.remove('is-open');
+      if (event.key === 'Escape') return;
       handleKeyboard(event);
     });
 
     updateClock();
     setInterval(updateClock, 60_000);
     renderGames();
+
+    // Featured carousel rendering
+    function renderFeatured(category = 'featured') {
+      const rail = document.getElementById('featuredRail');
+      if (!rail) return;
+      rail.innerHTML = '';
+      let items = [];
+      if (category === 'featured') items = games.slice(0, 8);
+      else if (category === 'recent') items = games.slice(-8).reverse();
+      else if (category === 'staff') {
+        // simple deterministic selection: every 3rd item
+        for (let i = 0; i < games.length; i += 3) items.push(games[i]);
+        items = items.slice(0, 8);
+      }
+
+      items.forEach(game => {
+        const idx = games.indexOf(game);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'featured-card';
+        const thumb = game.thumbnailImage || getYouTubeThumbnailUrl(game.youtubePreviewLink) || makePlaceholder(game, idx);
+        card.innerHTML = `
+          <img src="${thumb}" alt="${escapeHtml(game.gameTitle)} thumbnail">
+          <div class="f-title">${escapeHtml(game.gameTitle)}</div>
+          <div class="f-studio">${escapeHtml(game.studio)}</div>
+        `;
+        card.addEventListener('click', () => selectGame(idx, true));
+        rail.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.featured-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.featured-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeatured(btn.dataset.cat);
+      });
+    });
+
+    // init featured
+    renderFeatured('featured');
+    // carousel controls & autoplay
+    (function setupFeaturedCarousel(){
+      const rail = document.getElementById('featuredRail');
+      const prev = document.querySelector('.featured-prev');
+      const next = document.querySelector('.featured-next');
+      let autoplay = null;
+      function scrollNext() {
+        if (!rail) return;
+        rail.scrollBy({ left: Math.round(rail.clientWidth * 0.6), behavior: 'smooth' });
+      }
+      function scrollPrev() {
+        if (!rail) return;
+        rail.scrollBy({ left: -Math.round(rail.clientWidth * 0.6), behavior: 'smooth' });
+      }
+      if (next) next.addEventListener('click', scrollNext);
+      if (prev) prev.addEventListener('click', scrollPrev);
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplay = setInterval(scrollNext, 4000);
+      }
+      function stopAutoplay() { if (autoplay) { clearInterval(autoplay); autoplay = null; } }
+
+      if (rail) {
+        rail.addEventListener('mouseenter', stopAutoplay);
+        rail.addEventListener('focusin', stopAutoplay);
+        rail.addEventListener('mouseleave', startAutoplay);
+        rail.addEventListener('focusout', startAutoplay);
+        rail.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') scrollNext();
+          if (e.key === 'ArrowLeft') scrollPrev();
+        });
+      }
+
+      // restart autoplay whenever featured set changes
+      document.querySelectorAll('.featured-tab').forEach(b => b.addEventListener('click', () => {
+        setTimeout(() => { if (rail) rail.scrollLeft = 0; }, 120);
+        startAutoplay();
+      }));
+
+      // start
+      startAutoplay();
+    })();
+
+    // Search functionality (bottom-left)
+    (function setupSearch(){
+      const input = document.getElementById('globalSearchInput');
+      const results = document.getElementById('globalSearchResults');
+      let items = [];
+      let activeIdx = -1;
+      const btn = document.getElementById('globalSearchBtn');
+      if (btn) btn.addEventListener('click', () => performSearch(input.value));
+
+      function clearResults() {
+        results.innerHTML = '';
+        items = [];
+        activeIdx = -1;
+      }
+
+      function renderHelp() {
+        results.innerHTML = '<div class="search-help">Type a game title or studio name to search.</div>';
+        items = [];
+        activeIdx = -1;
+      }
+
+      function performSearch(q) {
+        const qn = String(q || '').trim().toLowerCase();
+        if (!qn) { renderHelp(); return; }
+        const matches = [];
+        games.forEach((g, i) => {
+          const hay = `${g.gameTitle || ''} ${g.studio || ''}`.toLowerCase();
+          const idx = hay.indexOf(qn);
+          if (idx !== -1) matches.push({i, idx, score: idx});
+        });
+        matches.sort((a,b) => a.score - b.score);
+        if (!matches.length) {
+          results.innerHTML = '<div class="search-help">No matches found.</div>';
+          items = [];
+          activeIdx = -1;
+          return;
+        }
+
+        results.innerHTML = '';
+        items = matches.map(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-item';
+          btn.dataset.index = String(m.i);
+          const g = games[m.i];
+          const thumb = g.thumbnailImage || getYouTubeThumbnailUrl(g.youtubePreviewLink) || makePlaceholder(g, m.i);
+          btn.innerHTML = `
+            <div class="search-thumb"><img src="${thumb}" alt="${escapeHtml(g.gameTitle)}"></div>
+            <div class="search-meta">
+              <div class="search-title">${escapeHtml(g.gameTitle)}</div>
+              <div class="search-studio">${escapeHtml(g.studio)}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.index);
+            selectGame(idx, true);
+            input.focus();
+          });
+          results.appendChild(btn);
+          return btn;
+        });
+        activeIdx = -1;
+      }
+
+      function setActive(n) {
+        if (!items.length) return;
+        items.forEach((it, i) => it.classList.toggle('active', i === n));
+        activeIdx = n;
+        if (n >= 0 && items[n]) items[n].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      input.addEventListener('input', (e) => performSearch(e.target.value));
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!items.length) return;
+          setActive(Math.min(items.length - 1, Math.max(0, activeIdx + 1)));
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!items.length) return;
+          setActive(Math.max(0, activeIdx - 1));
+        }
+        if (e.key === 'Enter') {
+          if (activeIdx >= 0 && items[activeIdx]) {
+            const idx = Number(items[activeIdx].dataset.index);
+            selectGame(idx, true);
+          } else if (results.firstChild && results.firstChild.classList.contains('search-item')) {
+            const idx = Number(results.firstChild.dataset.index);
+            selectGame(idx, true);
+          }
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          input.value = '';
+          renderHelp();
+        }
+      });
+
+      // init
+      renderHelp();
+    })();
   </script>
 </body>
 </html>
