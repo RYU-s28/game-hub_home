@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLASS OF 2026 // GAME SHOWCASE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080f;
+      --panel: #11131e;
+      --panel-2: #181b29;
+      --ink: #f5f7ff;
+      --muted: #9ba3bf;
+      --cyan: #38f7ff;
+      --pink: #ff3df2;
+      --yellow: #ffe45c;
+      --green: #5cff8d;
+      --red: #ff4f5e;
+      --blue: #569bff;
+      --grey: #b7bdc9;
+      --shadow: rgba(56, 247, 255, 0.22);
+      --pixel: 4px;
+      --radius: 0px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Press Start 2P", system-ui, monospace;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 61, 242, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 10%, rgba(56, 247, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 55% 80%, rgba(92, 255, 141, 0.10), transparent 25%),
+        linear-gradient(180deg, #05060b 0%, var(--bg) 50%, #090a13 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 90%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.035) 0px,
+        rgba(255,255,255,.035) 1px,
+        transparent 3px,
+        transparent 6px
+      );
+      mix-blend-mode: overlay;
+      opacity: .35;
+      z-index: 1;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(16px, 2vw, 28px);
+      padding: clamp(14px, 2.4vw, 30px);
+    }
+
+    .top-bar,
+    .preview-panel,
+    .game-card,
+    .feature-dock,
+    .feature-popover {
+      border: var(--pixel) solid #2c3046;
+      box-shadow:
+        0 0 0 var(--pixel) #05060b,
+        0 0 24px rgba(56, 247, 255, .12),
+        inset 0 0 0 2px rgba(255,255,255,.035);
+      background: linear-gradient(135deg, rgba(24,27,41,.96), rgba(13,15,24,.96));
+    }
+
+    .top-bar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .profile { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      image-rendering: pixelated;
+      border: 4px solid var(--cyan);
+      background:
+        linear-gradient(90deg, transparent 0 25%, #ffd7a8 25% 75%, transparent 75%),
+        linear-gradient(#20243a 0 18%, #ffd7a8 18% 55%, #2b334d 55% 100%);
+      box-shadow: 0 0 14px rgba(56,247,255,.45);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .avatar::before,
+    .avatar::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      width: 6px;
+      height: 6px;
+      background: #111;
+    }
+    .avatar::before { left: 12px; }
+    .avatar::after { right: 12px; }
+
+    .class-title {
+      font-size: clamp(11px, 1.6vw, 18px);
+      line-height: 1.7;
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(56,247,255,.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .system-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--yellow);
+      font-size: clamp(10px, 1.2vw, 13px);
+      white-space: nowrap;
+    }
+
+    .wifi {
+      display: grid;
+      grid-template-columns: repeat(3, 7px);
+      align-items: end;
+      gap: 3px;
+      height: 22px;
+      width: 28px;
+    }
+    .wifi span { display: block; width: 7px; background: var(--green); box-shadow: 0 0 10px rgba(92,255,141,.7); }
+    .wifi span:nth-child(1) { height: 7px; }
+    .wifi span:nth-child(2) { height: 14px; }
+    .wifi span:nth-child(3) { height: 21px; }
+
+    .battery {
+      width: 38px;
+      height: 20px;
+      border: 3px solid var(--ink);
+      position: relative;
+      padding: 2px;
+    }
+    .battery::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 5px;
+      width: 5px;
+      height: 8px;
+      background: var(--ink);
+    }
+    .battery .charge {
+      height: 100%;
+      width: 78%;
+      background: var(--green);
+      box-shadow: 0 0 9px rgba(92,255,141,.8);
+    }
+
+    main {
+      display: grid;
+      gap: clamp(18px, 2vw, 26px);
+      align-content: center;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 450px) 1fr;
+      gap: clamp(18px, 3vw, 36px);
+      align-items: center;
+    }
+
+    .preview-panel {
+      min-height: 470px;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      border-color: var(--cyan);
+      box-shadow:
+        0 0 0 var(--pixel) #05060b,
+        0 0 28px rgba(56,247,255,.22),
+        inset 0 0 0 2px rgba(255,255,255,.04);
+    }
+
+    .preview-screen {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #05060b;
+      border: 4px solid #31364f;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-screen iframe,
+    .preview-screen img {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    .preview-screen::after {
+      content: "PREVIEW";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      padding: 7px 8px;
+      font-size: 9px;
+      color: #05060b;
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .preview-meta { display: grid; gap: 12px; }
+    .eyebrow { color: var(--pink); font-size: 10px; line-height: 1.5; }
+    .preview-title { margin: 0; font-size: clamp(16px, 2vw, 24px); line-height: 1.55; color: var(--ink); }
+    .preview-studio { margin: 0; font-size: 10px; line-height: 1.7; color: var(--muted); }
+    .preview-help { margin-top: 8px; color: var(--green); font-size: 9px; line-height: 1.8; }
+
+    .stage {
+      min-width: 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: end;
+      padding-inline: 4px;
+    }
+
+    .stage-title { font-size: clamp(13px, 2vw, 20px); color: var(--yellow); line-height: 1.5; }
+    .stage-hint { font-size: 9px; color: var(--muted); line-height: 1.7; text-align: right; }
+
+    .game-rail {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      overflow-y: visible;
+      scroll-snap-type: x proximity;
+      padding: 24px 10px 36px;
+      min-height: 350px;
+      scrollbar-color: var(--cyan) rgba(255,255,255,.08);
+    }
+
+    .game-card {
+      width: clamp(190px, 22vw, 260px);
+      min-width: clamp(190px, 22vw, 260px);
+      aspect-ratio: 1 / 1.17;
+      border-color: #363a55;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 12px;
+      position: relative;
+      text-align: left;
+      font: inherit;
+      scroll-snap-align: center;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 45%;
+      height: 16px;
+      transform: translateX(-50%);
+      background: #05060b;
+      border: 3px solid #2b3048;
+    }
+
+    .game-card:hover,
+    .game-card:focus-visible,
+    .game-card.is-selected {
+      transform: translateY(-10px) scale(1.055);
+      border-color: var(--cyan);
+      box-shadow:
+        0 0 0 var(--pixel) #05060b,
+        0 0 26px rgba(56,247,255,.45),
+        0 0 48px rgba(255,61,242,.18),
+        inset 0 0 0 2px rgba(255,255,255,.05);
+      outline: none;
+      z-index: 3;
+    }
+
+    .game-card.is-disabled { opacity: .58; cursor: not-allowed; }
+
+    .thumb-wrap {
+      border: 4px solid #05060b;
+      background: #101421;
+      overflow: hidden;
+      margin-top: 16px;
+      min-height: 0;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      image-rendering: pixelated;
+      filter: saturate(1.25) contrast(1.1);
+    }
+
+    .cartridge-label {
+      margin-top: 10px;
+      border: 3px solid #262b41;
+      background: rgba(5,6,11,.8);
+      padding: 10px;
+      min-height: 84px;
+      display: grid;
+      gap: 9px;
+      align-content: center;
+    }
+
+    .game-name { font-size: 10px; line-height: 1.55; color: var(--ink); }
+    .studio-name { font-size: 8px; line-height: 1.55; color: var(--muted); opacity: 0; max-height: 0; overflow: hidden; transition: opacity .18s ease, max-height .18s ease; }
+    .game-card:hover .studio-name,
+    .game-card:focus-visible .studio-name,
+    .game-card.is-selected .studio-name { opacity: 1; max-height: 60px; color: var(--green); }
+
+    .status-chip {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      font-size: 8px;
+      color: #05060b;
+      background: var(--green);
+      padding: 7px 8px;
+      box-shadow: 4px 4px 0 #000;
+    }
+    .game-card.is-disabled .status-chip { background: var(--grey); }
+
+    .feature-dock {
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      gap: clamp(12px, 2.2vw, 28px);
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .dock-button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      min-width: 100px;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .dock-icon {
+      width: 58px;
+      height: 58px;
+      border: 4px solid #05060b;
+      box-shadow: 0 0 0 4px #30354e, 0 0 16px rgba(255,255,255,.12);
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      font-size: 27px;
+      image-rendering: pixelated;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .dock-button:hover .dock-icon,
+    .dock-button:focus-visible .dock-icon {
+      transform: translateY(-7px) scale(1.08);
+      box-shadow: 0 0 0 4px #05060b, 0 0 22px currentColor;
+    }
+
+    .dock-button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 8px; }
+    .dock-label { font-size: 8px; line-height: 1.6; color: var(--muted); }
+    .dock-button:hover .dock-label, .dock-button:focus-visible .dock-label { color: var(--ink); }
+
+    .red { color: var(--red); } .red .dock-icon { background: var(--red); }
+    .yellow { color: var(--yellow); } .yellow .dock-icon { background: var(--yellow); }
+    .blue { color: var(--blue); } .blue .dock-icon { background: var(--blue); }
+    .green { color: var(--green); } .green .dock-icon { background: var(--green); }
+    .grey { color: var(--grey); } .grey .dock-icon { background: var(--grey); }
+
+    .feature-popover {
+      position: fixed;
+      right: 24px;
+      bottom: 116px;
+      width: min(420px, calc(100vw - 32px));
+      padding: 18px;
+      border-color: var(--pink);
+      display: none;
+      z-index: 20;
+    }
+    .feature-popover.is-open { display: grid; gap: 12px; }
+    .feature-popover h2 { margin: 0; font-size: 14px; line-height: 1.6; color: var(--yellow); }
+    .feature-popover p { margin: 0; font-size: 10px; line-height: 1.8; color: var(--muted); }
+    .feature-popover button {
+      justify-self: end;
+      border: 3px solid var(--cyan);
+      background: #05060b;
+      color: var(--cyan);
+      font: inherit;
+      font-size: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 920px) {
+      .hero-layout { grid-template-columns: 1fr; }
+      .preview-panel { min-height: auto; order: 2; }
+      .stage { order: 1; }
+      .game-rail { min-height: 320px; }
+      .stage-header { align-items: start; flex-direction: column; }
+      .stage-hint { text-align: left; }
+    }
+
+    @media (max-width: 620px) {
+      .app-shell { padding: 12px; gap: 14px; }
+      .top-bar { align-items: start; flex-direction: column; position: static; }
+      .system-stats { width: 100%; justify-content: space-between; }
+      .class-title { white-space: normal; }
+      .feature-dock { justify-content: start; }
+      .game-card { width: 178px; min-width: 178px; }
+      .feature-popover { right: 12px; bottom: 92px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar" aria-label="Console dashboard">
+      <div class="profile">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <div class="class-title" id="classTitle">CLASS OF 2026 // GAME SHOWCASE</div>
+          <div class="sr-only">Student game showcase portal</div>
+        </div>
+      </div>
+      <div class="system-stats" aria-label="System status">
+        <time id="clock" aria-label="Local time">--:--</time>
+        <div class="wifi" aria-label="Server connection online" role="img"><span></span><span></span><span></span></div>
+        <div class="battery" aria-label="Battery charged" role="img"><div class="charge"></div></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-layout" aria-label="Game selection area">
+        <aside class="preview-panel" aria-live="polite" aria-label="Selected game preview">
+          <div class="preview-screen" id="previewScreen"></div>
+          <div class="preview-meta">
+            <div class="eyebrow">NOW SELECTING</div>
+            <h1 class="preview-title" id="previewTitle">Loading game...</h1>
+            <p class="preview-studio" id="previewStudio">Creator</p>
+            <p class="preview-help" id="previewHelp">← → Select cartridge • ENTER Launch game • TAB Visit features</p>
+          </div>
+        </aside>
+
+        <section class="stage" aria-label="Game cartridges">
+          <div class="stage-header">
+            <div class="stage-title">GAME CARTRIDGES</div>
+            <div class="stage-hint">Click/tap, hover, or use keyboard</div>
+          </div>
+          <div class="game-rail" id="gameRail" role="list" aria-label="Horizontally scrolling list of games"></div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="feature-dock" aria-label="Class showcase feature navigation">
+      <button class="dock-button red" data-feature="Dev Logs" data-description="Student post-mortems, development stories, bugs, lessons learned, and behind-the-scenes notes." aria-label="Open Dev Logs">
+        <span class="dock-icon" aria-hidden="true">💬</span><span class="dock-label">Dev Logs</span>
+      </button>
+      <button class="dock-button yellow" data-feature="Class Awards" data-description="Winning games, special awards, honorable mentions, and teacher-selected highlights." aria-label="Open Class Awards">
+        <span class="dock-icon" aria-hidden="true">🏆</span><span class="dock-label">Class Awards</span>
+      </button>
+      <button class="dock-button blue" data-feature="Meet the Class" data-description="Student credits, creator bios, team members, and class gallery information." aria-label="Open Meet the Class">
+        <span class="dock-icon" aria-hidden="true">🖼️</span><span class="dock-label">Meet Class</span>
+      </button>
+      <button class="dock-button green" data-feature="Peer Feedback" data-description="A simple rating and review area for classmates to leave comments after playing each game." aria-label="Open Peer Feedback">
+        <span class="dock-icon" aria-hidden="true">☺</span><span class="dock-label">Feedback</span>
+      </button>
+      <button class="dock-button red" data-feature="Controls Guide" data-description="Global keyboard/gamepad instructions: arrow keys select, Enter launches, Tab moves through controls." aria-label="Open Controls Guide">
+        <span class="dock-icon" aria-hidden="true">🎮</span><span class="dock-label">Controls</span>
+      </button>
+      <button class="dock-button grey" data-feature="Professor Mode" data-description="Admin/settings panel placeholder for future CSV refresh, spotlight picks, or classroom display mode." aria-label="Open Professor Mode">
+        <span class="dock-icon" aria-hidden="true">⚙</span><span class="dock-label">Professor</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="feature-popover" id="featurePopover" role="dialog" aria-modal="false" aria-labelledby="featureTitle">
+    <h2 id="featureTitle">Feature</h2>
+    <p id="featureDescription">Description</p>
+    <button id="closeFeature" type="button">CLOSE</button>
+  </div>
+
+  <script>
+    /**********************************************************************
+     * DATA SOURCE AREA
+     * Replace this array later with rows parsed from your Excel/CSV export.
+     * Expected CSV/Excel columns:
+     * Game Title | Studio / Creator Name | Game Link | YouTube Preview Link | Thumbnail Image
+     **********************************************************************/
+    const games = [
+  {
+    "gameTitle": "Splash Shot",
+    "studio": "Stephanie M. Gallendo / 甘斯蒂",
+    "gameLink": "https://stephaniedinelle.github.io/steph-toss/",
+    "youtubePreviewLink": "https://youtu.be/Kh5vfg507_w?si=A4lPDSA5FSm3_aX3",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Carnival Shooting Gallery",
+    "studio": "Lady Rayne Polinar / 雷志強",
+    "gameLink": "https://s24113302-sevbi.github.io/Shooting-Gallery/",
+    "youtubePreviewLink": "https://youtu.be/ZqLYzVX-nKI",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Treasure Grabber",
+    "studio": "Mary Angel C. Flores / 方安姬",
+    "gameLink": "https://angii6236.github.io/treasure-grabber/",
+    "youtubePreviewLink": "https://www.youtube.com/watch?v=oTS0cW2qNWw",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Dart Legacy",
+    "studio": "Jonalyn Mae C. Ordeniza / 歐蕎娜",
+    "gameLink": "https://nalynordeniza916-glitch.github.io/-DartLegacy/",
+    "youtubePreviewLink": "https://youtu.be/Dpofe-LcAfE?si=72D8Fo_01g2bBo1b",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Find the ball",
+    "studio": "Hannah Kezia E. Bargamento / 白漢娜",
+    "gameLink": "https://hannah568.github.io/midnight-shell-swirl/",
+    "youtubePreviewLink": "https://youtu.be/wtSLk8FRdFk",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Bet-O-Bet",
+    "studio": "Dharls I. Quinto / 奎妲兒",
+    "gameLink": "https://dharlz.github.io/betgame/",
+    "youtubePreviewLink": "https://youtu.be/Ae1XkQb8uQg",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "GAME WITH DICE AND NUMBER CARDS",
+    "studio": "Joaica Marie S. Ponce / 宋喬莉",
+    "gameLink": "https://joaica.github.io/dice-and-cards/",
+    "youtubePreviewLink": "https://youtu.be/Nk_uH20qaow?feature=shared",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Air Hockey",
+    "studio": "Justin B. Mopon / 莫賈斯",
+    "gameLink": "https://s24113309-ux.github.io/justin_airhocky/",
+    "youtubePreviewLink": "https://youtu.be/vSQ-tJqXNdAA",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Turtle Race Game",
+    "studio": "Fayne U. Otadoy / 奧菲恩",
+    "gameLink": "https://s24113310-fyne.github.io/turtle-rush-/",
+    "youtubePreviewLink": "https://youtu.be/HaGnHs3m1Vg?si=vZhwDiWsjY5ebk4C",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Whack-a mole",
+    "studio": "Bea S. Amarillo / 安貝雅",
+    "gameLink": "https://s24113311.github.io/whackAmole/",
+    "youtubePreviewLink": "https://youtu.be/2H2lWstbcAs?si=63KlfLprBNsCRtc0",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Hantak",
+    "studio": "Jia Mae D. Estrera / 安嘉梅",
+    "gameLink": "https://s24113312-jia.github.io/HANTAK/",
+    "youtubePreviewLink": "https://youtu.be/lk3YMZDTrVY",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Hydro Dash",
+    "studio": "Gassa Elizabeth S. Mirasol / 米伊莎",
+    "gameLink": "https://github.com/S24113313/NightMarketProject.git",
+    "youtubePreviewLink": "https://youtu.be/NjTA0jXbnm4?si=wShRmCSLX9yoCC5T",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Balloon Dart Blast",
+    "studio": "RJ Claize Shale B. Macalalag / 馬克萊",
+    "gameLink": "https://s24113314.github.io/balloon-dart-blast/",
+    "youtubePreviewLink": "https://youtu.be/qwe6MdQuRa4?feature=shared",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Steel ball",
+    "studio": "Mary Heart T. Necesario / 倪瑪芮",
+    "gameLink": "https://24113315-heart.github.io/final/",
+    "youtubePreviewLink": "",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "BALL ROLLING GAME",
+    "studio": "Jenrick G. Entila / 安詹立",
+    "gameLink": "https://zhanli2309.github.io/BALL-ROLLING-1/",
+    "youtubePreviewLink": "https://youtu.be/cwY9--UO1aw",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Target Toss",
+    "studio": "Stephen Angelo R. Bagus / 紀盧尼",
+    "gameLink": "https://s24113317-luni.github.io/soda-can-knockdown/",
+    "youtubePreviewLink": "https://youtu.be/BJx4QGQ59Zk",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Toss to Pail",
+    "studio": "Teresa Mari Floriel D. Cayacap / 康黛玉",
+    "gameLink": "https://s24113318-source.github.io/Toss-to-Pail/",
+    "youtubePreviewLink": "https://youtu.be/AotZsSO19fA",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Squid hunt",
+    "studio": "Dain Joseph C. Bagus / 華凌智",
+    "gameLink": "https://s24113319-sys.github.io/SquidHunt/",
+    "youtubePreviewLink": "https://www.youtube.com/watch?v=gVdzTFu5hoU",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Pachinko",
+    "studio": "LYRATHEL A. Repompo / 雷萊拉",
+    "gameLink": "https://s24113320-lyrthll.github.io/Pachinko-Game/",
+    "youtubePreviewLink": "https://youtu.be/zA82ujj4cY8",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Perya Royale",
+    "studio": "Jay Lemer P. Cabalhug / 卡傑伊",
+    "gameLink": "https://popoxs2411333321.github.io/Finalgame/",
+    "youtubePreviewLink": "https://youtu.be/Q4aXIQCHrmA",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "MUCKER",
+    "studio": "Jerelle Dave A. Bagus / 包傑禮",
+    "gameLink": "https://ariyasu19.github.io/MUCKER/",
+    "youtubePreviewLink": "https://www.youtube.com/watch?v=578yFG4mM7Q",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Ring the Goose",
+    "studio": "Mark Joseph J. Gabon / 趙浩然",
+    "gameLink": "https://s24113323-cmyk.github.io/-Ring-The-Goose-/",
+    "youtubePreviewLink": "https://youtu.be/HrQFPrgtxUk",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Gachapon",
+    "studio": "Chandyl S. Torreon / 宇天云",
+    "gameLink": "https://heavenlycloud.github.io/night-market-game/",
+    "youtubePreviewLink": "https://youtu.be/Wnm7bs1CmdU?si=E5b5ae-bVR_mEVIG",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Spin shot",
+    "studio": "Angel Hope A. Feniza / 莫羽翼",
+    "gameLink": "https://angelhope13.github.io/SpinShot-Night-Market/",
+    "youtubePreviewLink": "https://youtu.be/cdsXdVftjbU?si=JZCXzldRb1gY5_5n",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Stand by me",
+    "studio": "Mary Grace L. Arriesgado / 安瑪莉",
+    "gameLink": "https://s24113327-blip.github.io/bottle-stand-game/",
+    "youtubePreviewLink": "https://youtu.be/vn-BoSPRZ4o?si=UCa-PnG6uEDSFEy2",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "CatchYourMess!(亂丟樂)",
+    "studio": "Romel Jr. M. Duran / 杜榮瑪",
+    "gameLink": "https://ryu-s28.github.io/catch_your_mess/",
+    "youtubePreviewLink": "https://www.youtube.com/watch?v=3bolx4YFENA",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Catch me",
+    "studio": "Cristal Mae D. Bug-os / 貝水晶",
+    "gameLink": "https://cmdeguia.github.io/project/",
+    "youtubePreviewLink": "https://youtu.be/63VaFsTLHaU?feature=shared",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Kara-Krus: Digital Night-Market Coin Toss",
+    "studio": "JOMEL ANTHONY A. JOCDONG Jomel Anthony A. / 喬梅爾",
+    "gameLink": "https://s24113330-gif.github.io/Arcade-Eagle-Ultimate-Flip/",
+    "youtubePreviewLink": "https://youtube.com/shorts/uS2eX5wO4R0?feature=share",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Gun Game Balloon Pop Challenge",
+    "studio": "Junnel B. Sultan / 蘇朱爾",
+    "gameLink": "https://lukajames060125.github.io/poop_me_final/",
+    "youtubePreviewLink": "",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Color Memory Wheel",
+    "studio": "Mirene Jane Y. Grejalde / 貴敏希",
+    "gameLink": "https://s24113332-mirene.github.io/colormemorywheel/",
+    "youtubePreviewLink": "https://youtu.be/QIasGXyLzpk",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Basketball shooting",
+    "studio": "Mike P. Palicte / 裴邁可",
+    "gameLink": "https://s24113333-miko.github.io/Shooting-ball-game/",
+    "youtubePreviewLink": "https://youtu.be/OcyVlUHxJNA",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Bunot",
+    "studio": "Syrel John Mata / 馬西里",
+    "gameLink": "",
+    "youtubePreviewLink": "",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Skee ball",
+    "studio": "Mheart E. Tac-an / 康和特",
+    "gameLink": "https://skee-ball11-git-main-s24113335-2305s-projects.vercel.app/",
+    "youtubePreviewLink": "https://youtu.be/hzlpiYn5ZZ8",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Bounce Ball Challenge",
+    "studio": "John Emanuel P. Yamas / 言伊曼",
+    "gameLink": "https://s24113336.github.io/Bounce-The-Ball-Challenge/",
+    "youtubePreviewLink": "https://youtu.be/wXJz-TJr20c?si=_tf8DoSlKe6FpfKC",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Night Market Shooter",
+    "studio": "John Kenneth Lahaylahay / 雷肯尼",
+    "gameLink": "https://s24113337.github.io/night-market-shooter/",
+    "youtubePreviewLink": "",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Coin Toss",
+    "studio": "Andri M. Arquillano / 安德里",
+    "gameLink": "https://s24113338-art.github.io/NightMarketGame/",
+    "youtubePreviewLink": "https://youtu.be/usD_0Ng3QPY",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Fish Hunt",
+    "studio": "Rech Tampus Patalingjug / 彭雷赫",
+    "gameLink": "https://rechpats3.github.io/Fish_Hunt/",
+    "youtubePreviewLink": "https://youtu.be/kNjWKuMRBjM",
+    "thumbnailImage": ""
+  },
+  {
+    "gameTitle": "Color Game Royale",
+    "studio": "Angel  Faith A. Feniza / 費安菲",
+    "gameLink": "https://color-game-royale-c86a0d24.base44.app/",
+    "youtubePreviewLink": "https://youtu.be/Po0PPMgBAuc",
+    "thumbnailImage": ""
+  }
+];
+
+    const rail = document.getElementById('gameRail');
+    const previewScreen = document.getElementById('previewScreen');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewStudio = document.getElementById('previewStudio');
+    const clock = document.getElementById('clock');
+    const popover = document.getElementById('featurePopover');
+    const featureTitle = document.getElementById('featureTitle');
+    const featureDescription = document.getElementById('featureDescription');
+    const closeFeature = document.getElementById('closeFeature');
+
+    let selectedIndex = 0;
+    const cards = [];
+
+    function updateClock() {
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      clock.setAttribute('datetime', now.toISOString());
+    }
+
+    function getYouTubeEmbedUrl(rawUrl) {
+      if (!rawUrl) return null;
+      try {
+        const url = new URL(rawUrl.trim());
+        const host = url.hostname.replace('www.', '').replace('m.', '');
+        let videoId = null;
+
+        if (host === 'youtu.be') {
+          videoId = url.pathname.split('/').filter(Boolean)[0];
+        } else if (host.includes('youtube.com')) {
+          if (url.pathname.startsWith('/watch')) videoId = url.searchParams.get('v');
+          if (url.pathname.startsWith('/shorts/')) videoId = url.pathname.split('/')[2];
+          if (url.pathname.startsWith('/embed/')) videoId = url.pathname.split('/')[2];
+        }
+
+        if (!videoId) return null;
+        return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function makePlaceholder(game, index) {
+      const title = escapeHtml(game.gameTitle || 'GAME');
+      const colors = ['#38f7ff', '#ff3df2', '#ffe45c', '#5cff8d', '#569bff', '#ff4f5e'];
+      const accent = colors[index % colors.length];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+          <rect width="900" height="900" fill="#080a12"/>
+          <rect x="60" y="60" width="780" height="780" fill="#151928" stroke="${accent}" stroke-width="24"/>
+          <g opacity="0.72">
+            <rect x="120" y="140" width="120" height="120" fill="${accent}"/>
+            <rect x="660" y="140" width="120" height="120" fill="${accent}"/>
+            <rect x="210" y="330" width="480" height="72" fill="#ffffff"/>
+            <rect x="270" y="472" width="360" height="72" fill="${accent}"/>
+            <rect x="330" y="614" width="240" height="72" fill="#ffffff"/>
+          </g>
+          <text x="450" y="790" text-anchor="middle" font-family="monospace" font-size="42" font-weight="700" fill="#ffffff">${title.slice(0, 18)}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function renderGames() {
+      rail.innerHTML = '';
+      games.forEach((game, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'game-card';
+        card.setAttribute('role', 'listitem');
+        card.setAttribute('tabindex', index === 0 ? '0' : '-1');
+        card.setAttribute('aria-label', `${game.gameTitle || 'Untitled game'} by ${game.studio || 'Unknown creator'}`);
+
+        if (!game.gameLink) card.classList.add('is-disabled');
+
+        const thumbnail = game.thumbnailImage || makePlaceholder(game, index);
+        card.innerHTML = `
+          <span class="status-chip">${game.gameLink ? 'PLAY' : 'NO LINK'}</span>
+          <div class="thumb-wrap"><img src="${thumbnail}" alt="${escapeHtml(game.gameTitle)} thumbnail"></div>
+          <div class="cartridge-label">
+            <div class="game-name">${escapeHtml(game.gameTitle)}</div>
+            <div class="studio-name">${escapeHtml(game.studio)}</div>
+          </div>
+        `;
+
+        card.addEventListener('mouseenter', () => selectGame(index, false));
+        card.addEventListener('focus', () => selectGame(index, false));
+        card.addEventListener('click', () => openGame(index));
+
+        rail.appendChild(card);
+        cards.push(card);
+      });
+
+      selectGame(0, false);
+    }
+
+    function selectGame(index, shouldFocus = true) {
+      if (!cards.length) return;
+      selectedIndex = Math.max(0, Math.min(index, cards.length - 1));
+
+      cards.forEach((card, cardIndex) => {
+        const isSelected = cardIndex === selectedIndex;
+        card.classList.toggle('is-selected', isSelected);
+        card.setAttribute('tabindex', isSelected ? '0' : '-1');
+      });
+
+      const card = cards[selectedIndex];
+      const game = games[selectedIndex];
+      if (shouldFocus) card.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      updatePreview(game, selectedIndex);
+    }
+
+    function updatePreview(game, index) {
+      const embedUrl = getYouTubeEmbedUrl(game.youtubePreviewLink);
+      const thumbnail = game.thumbnailImage || makePlaceholder(game, index);
+
+      previewTitle.textContent = game.gameTitle || 'Untitled Game';
+      previewStudio.textContent = game.studio || 'Unknown creator';
+
+      if (embedUrl) {
+        previewScreen.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(game.gameTitle)} YouTube preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      } else {
+        previewScreen.innerHTML = `<img src="${thumbnail}" alt="${escapeHtml(game.gameTitle)} preview image">`;
+      }
+    }
+
+    function openGame(index) {
+      const game = games[index];
+      if (!game || !game.gameLink) {
+        showFeature('No Game Link Yet', 'This cartridge does not have a game URL in the data source yet. Add a Game Link in the spreadsheet/CSV to enable launching.');
+        return;
+      }
+      window.open(game.gameLink.trim(), '_blank', 'noopener,noreferrer');
+    }
+
+    function handleKeyboard(event) {
+      const activeTag = document.activeElement?.tagName?.toLowerCase();
+      const isTyping = activeTag === 'input' || activeTag === 'textarea' || document.activeElement?.isContentEditable;
+      if (isTyping) return;
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        selectGame(selectedIndex + 1);
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        selectGame(selectedIndex - 1);
+      }
+      if (event.key === 'Enter' && cards.includes(document.activeElement)) {
+        event.preventDefault();
+        openGame(selectedIndex);
+      }
+    }
+
+    function showFeature(title, description) {
+      featureTitle.textContent = title;
+      featureDescription.textContent = description;
+      popover.classList.add('is-open');
+      closeFeature.focus();
+    }
+
+    document.querySelectorAll('.dock-button').forEach(button => {
+      button.addEventListener('click', () => {
+        showFeature(button.dataset.feature, button.dataset.description);
+      });
+    });
+
+    closeFeature.addEventListener('click', () => popover.classList.remove('is-open'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') popover.classList.remove('is-open');
+      handleKeyboard(event);
+    });
+
+    updateClock();
+    setInterval(updateClock, 60_000);
+    renderGames();
+  </script>
+</body>
+</html>
